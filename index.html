@@ -29,13 +29,15 @@ h1{font-size:clamp(35px,6vw,62px);line-height:.98;letter-spacing:-2.5px;margin:1
 .adminhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.adminhead h2{margin:0;font-size:20px}
 .adminGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:11px;color:#b9c8db;font-weight:bold}.wide{grid-column:1/-1}
 .checkrow{display:flex;align-items:center;gap:9px;font-size:12px;color:#c4d0df}.checkrow input{width:auto}
-.adminActions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.status{font-size:12px;color:var(--muted);margin-top:12px;min-height:18px}.status.good{color:var(--good)}.status.bad{color:var(--bad)}
+.adminActions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.status{font-size:12px;color:var(--muted);margin-top:12px;min-height:18px}.status.good{color:var(--good)}.status.bad{color:var(--bad)}.status.warn{color:#ffd166}
 .tokenbox{display:grid;grid-template-columns:1fr auto;gap:9px;margin:12px 0}.hint{font-size:11px;color:var(--muted);line-height:1.6}
 footer{border-top:1px solid var(--line);padding:23px 0;color:#75849b;font-size:10px}
 @media(max-width:650px){.wrap{padding:0 15px}header{height:58px}.brand{font-size:19px}.navright{font-size:9px}.hero{padding-top:30px}.tools{flex-wrap:wrap}.tools input{flex-basis:100%}.tools select{flex:1}.game{flex-basis:165px}.cover{height:112px}.adminGrid{grid-template-columns:1fr}.wide{grid-column:auto}.feature{min-height:190px;padding:18px}.navright .desktop{display:none}}
 .partsList{display:flex;flex-direction:column;gap:8px;margin-top:6px}.partRow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}.partRow input{padding:9px;font-size:12px}.partRow .partLabel{width:90px}.partRemove{background:#3a2530;color:#ffb3c0;border:1px solid #5a3542;padding:8px 10px;font-size:11px}
 .partsBox{display:flex;flex-direction:column;gap:6px;margin-top:8px}.partLink{display:block;text-align:center;background:#1d2d44;border:1px solid #2e4666;padding:8px;border-radius:8px;font-size:10px;font-weight:900;color:#cfe4ff}.partLink:hover{background:#24395a}
 .coverPreview{width:100%;max-width:220px;height:120px;border-radius:10px;border:1px solid var(--line);background-size:cover;background-position:center;background-color:#0d1726;margin-top:6px}
+.dirtyBadge{display:none;background:#3a2f12;color:#ffd166;border:1px solid #5a4a1a;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:bold;margin-top:10px}
+.dirtyBadge.show{display:inline-block}
 </style>
 </head>
 <body>
@@ -58,14 +60,15 @@ footer{border-top:1px solid var(--line);padding:23px 0;color:#75849b;font-size:1
    <div class="field"><label>Bölge / sürüm</label><input id="gRegion" placeholder="Örn. Avrupa / sürüm bilgisi"></div>
    <div class="field"><label>Kart etiketi</label><input id="gTag" placeholder="ACTION"></div>
    <div class="field wide"><label>Kapak görseli URL'si (isteğe bağlı)</label><input id="gCover" type="url" placeholder="https://..."></div>
-   <div class="field wide"><label>Kapak fotoğrafı seç (iPhone galerisi / cihaz)</label><input id="gCoverFile" type="file" accept="image/*" capture="environment"><div class="hint">Seçilen resim, "GitHub'a kaydet" dediğinde <code>covers/</code> klasörüne otomatik yüklenir ve URL'si oyuna yazılır. Yükleme için bağlı token gerekir.</div><div id="coverPreview" class="coverPreview" style="display:none"></div></div>
+   <div class="field wide"><label>Kapak fotoğrafı seç (galeri / cihaz)</label><input id="gCoverFile" type="file" accept="image/*"><div class="hint">Seçtiğin resim önizlenir. "Kapağı GitHub'a Yükle" butonuna basınca <code>covers/</code> klasörüne yüklenir ve URL otomatik yazılır. Yükleme başarısız olsa bile oyun ekleme bozulmaz.</div><div class="adminActions" style="margin-top:8px"><button type="button" class="secondary" id="uploadCoverBtn">Kapağı GitHub'a Yükle</button></div><div id="coverPreview" class="coverPreview" style="display:none"></div></div>
    <div class="field wide"><label>İzinli indirme sayfası / dosya bağlantısı (ana bağlantı)</label><input id="gDownload" type="url" placeholder="https://..."></div>
    <div class="field wide"><label>Part bağlantıları (sınırsız — Part 1, Part 2, Part 3...)</label><div id="partsList" class="partsList"></div><div class="adminActions" style="margin-top:8px"><button class="secondary" id="addPart" type="button">+ Part Ekle</button></div></div>
    <div class="field wide"><label>Açıklama (isteğe bağlı)</label><textarea id="gDescription" placeholder="Oyun hakkında kısa bilgi"></textarea></div>
    <label class="checkrow wide"><input id="gFeatured" type="checkbox"> Öne çıkanlarda göster</label>
   </div>
-  <div class="adminActions"><button id="addGame">Oyunu ekle</button><button class="secondary" id="saveGames">Değişiklikleri GitHub'a kaydet</button><button class="secondary" id="logout">Oturumu kapat</button></div>
+  <div class="adminActions"><button id="addGame">Oyunu ekle / güncelle</button><button class="secondary" id="saveGames">Değişiklikleri GitHub'a kaydet</button><button class="secondary" id="resetForm">Formu temizle</button><button class="secondary" id="logout">Oturumu kapat</button></div>
   <div id="status" class="status"></div>
+  <div id="dirtyBadge" class="dirtyBadge">Kaydedilmemiş değişiklikler var — GitHub'a kaydetmeyi unutma!</div>
   <div class="field" style="margin-top:16px"><label>Mevcut oyunlar</label><select id="gameList" size="5" style="height:auto"></select></div>
   <div class="adminActions"><button class="secondary" id="loadSelected">Seçileni düzenle</button><button class="secondary" id="deleteSelected">Seçileni sil</button></div>
  </div>
@@ -75,7 +78,7 @@ footer{border-top:1px solid var(--line);padding:23px 0;color:#75849b;font-size:1
 <footer><div class="wrap">MyPS4Store · Unofficial community project · Not affiliated with Sony Interactive Entertainment.</div></footer>
 <script>
 const OWNER="pb567wr5p5-code",REPO="myps4store",BRANCH="main",FILE="games.json",COVERS_DIR="covers";
-let games=[],token="",fileSha="",editingId=null,currentCoverUrl="",pendingCoverFile=null;
+let games=[],token="",fileSha="",editingId=null,pendingCoverFile=null,dirty=false;
 const $=id=>document.getElementById(id);
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function safeUrl(v){try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}}
@@ -83,6 +86,7 @@ function normalizeParts(g){return Array.isArray(g.parts)?g.parts.filter(p=>p&&p.
 function card(g){const cover=safeUrl(g.cover);const dl=safeUrl(g.download);const parts=normalizeParts(g);const partsHtml=parts.length?`<div class="partsBox">${parts.map((p,i)=>`<a class="partLink" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.label||("Part "+(i+1)))}</a>`).join("")}</div>`:"";return `<article class="game"><div class="cover" ${cover?`style="background-image:linear-gradient(0deg,#050a13aa,transparent 70%),url('${esc(cover)}')"`:""}><b>${esc(g.tag||"GAME")}</b></div><div class="details"><h3>${esc(g.title)}</h3><div class="meta">${esc(g.category)} · ${esc(g.region||"")}</div>${dl?`<a class="action" href="${esc(dl)}" target="_blank" rel="noopener">İNDİRME SAYFASINI AÇ</a>`:`<span class="off">BAĞLANTI EKLENMEDİ</span>`}${partsHtml}</div></article>`}
 function render(){const q=$("search").value.trim().toLocaleLowerCase("tr"),c=$("category").value;const list=games.filter(g=>(g.title+" "+g.category).toLocaleLowerCase("tr").includes(q)&&(c==="all"||g.category===c));const feat=list.filter(g=>g.featured);$("featuredCount").textContent=feat.length+" oyun";$("allCount").textContent=list.length+" oyun";$("featured").innerHTML=feat.length?feat.map(card).join(""):'<div class="empty">Bu filtrede öne çıkan oyun yok.</div>';$("allGames").innerHTML=list.length?list.map(card).join(""):'<div class="empty">Aramana uygun oyun bulunamadı.</div>';}
 function status(msg,kind=""){ $("status").textContent=msg;$("status").className="status "+kind;}
+function setDirty(v){dirty=v;$("dirtyBadge").classList.toggle("show",dirty);}
 async function loadGames(){try{const r=await fetch("games.json?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("games.json bulunamadı");games=await r.json();if(!Array.isArray(games))throw Error("games.json biçimi hatalı");}catch(e){games=[];console.warn(e)}render();}
 function updateList(){$("gameList").innerHTML=games.map(g=>`<option value="${esc(g.id)}">${esc(g.title)} — ${esc(g.category)}</option>`).join("");}
 function addPartRow(label="",url=""){
@@ -101,41 +105,34 @@ $("addPart").onclick=()=>addPartRow();
 $("search").addEventListener("input",render);$("category").addEventListener("change",render);
 $("adminToggle").onclick=()=>{$("admin").style.display="block";$("admin").scrollIntoView({behavior:"smooth"});};
 $("closeAdmin").onclick=()=>{$("admin").style.display="none";};
-$("connect").onclick=async()=>{token=$("token").value.trim();if(!token){status("Önce erişim anahtarını gir.");return;}try{const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}?ref=${BRANCH}`,{headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}});if(!r.ok)throw Error("GitHub erişimi başarısız. Token izinlerini ve depo adını kontrol et.");const d=await r.json();fileSha=d.sha;games=JSON.parse(decodeURIComponent(escape(atob(d.content.replace(/\n/g,"")))));if(!Array.isArray(games))throw Error("games.json bir liste olmalı.");$("authArea").style.display="none";$("editorArea").style.display="block";updateList();render();status("Bağlandı. Oyun ekleyebilir veya seçili oyunu düzenleyebilirsin.","good");}catch(e){token="";status(e.message,"bad");}};
-$("gCoverFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith("image/")){status("Sadece resim dosyası seç.","bad");e.target.value="";return;}const reader=new FileReader();reader.onload=()=>{$("coverPreview").style.display="block";$("coverPreview").style.backgroundImage=`url('${reader.result}')`;};reader.readAsDataURL(f);pendingCoverFile=f;});
+$("connect").onclick=async()=>{token=$("token").value.trim();if(!token){status("Önce erişim anahtarını gir.","bad");return;}try{const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}?ref=${BRANCH}`,{headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}});if(!r.ok)throw Error("GitHub erişimi başarısız. Token izinlerini ve depo adını kontrol et.");const d=await r.json();fileSha=d.sha;games=JSON.parse(decodeURIComponent(escape(atob(d.content.replace(/\n/g,"")))));if(!Array.isArray(games))throw Error("games.json bir liste olmalı.");$("authArea").style.display="none";$("editorArea").style.display="block";updateList();render();setDirty(false);status("Bağlandı. Oyun ekleyebilir veya seçili oyunu düzenleyebilirsin.","good");}catch(e){token="";status(e.message,"bad");}};
+$("gCoverFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith("image/")){status("Sadece resim dosyası seç.","bad");e.target.value="";return;}pendingCoverFile=f;const reader=new FileReader();reader.onload=()=>{$("coverPreview").style.display="block";$("coverPreview").style.backgroundImage=`url('${reader.result}')`;};reader.readAsDataURL(f);status("Kapak seçildi. Yüklemek için 'Kapağı GitHub'a Yükle'ye bas.","warn");});
 function base64FromBytes(bytes){let bin="";const chunk=8192;for(let i=0;i<bytes.length;i+=chunk){bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk));}return btoa(bin);}
 async function uploadCoverToGitHub(file){
+ if(!token)throw Error("Kapak yüklemek için önce GitHub'a bağlan.");
  const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
  const path=`${COVERS_DIR}/cover-${Date.now()}.${ext}`;
  const buf=await file.arrayBuffer();
  const b64=base64FromBytes(new Uint8Array(buf));
- let sha=null;
- try{const check=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}?ref=${BRANCH}`,{headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}});if(check.ok){const d=await check.json();sha=d.sha;}}catch{}
- const body={message:`Upload cover ${path}`,content:b64,branch:BRANCH};
- if(sha)body.sha=sha;
- const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`,{method:"PUT",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify(body)});
+ const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`,{method:"PUT",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({message:`Upload cover ${path}`,content:b64,branch:BRANCH})});
  const d=await r.json();
  if(!r.ok)throw Error(d.message||"Kapak yüklenemedi.");
  return `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${path}`;
 }
-$("addGame").onclick=async()=>{
+$("uploadCoverBtn").onclick=async()=>{if(!pendingCoverFile){status("Önce bir kapak fotoğrafı seç.","bad");return;}try{status("Kapak GitHub'a yükleniyor...");const url=await uploadCoverToGitHub(pendingCoverFile);$("gCover").value=url;pendingCoverFile=null;$("gCoverFile").value="";setDirty(true);status("Kapak yüklendi ve URL yazıldı: "+url,"good");}catch(e){status(e.message,"bad");}};
+$("addGame").onclick=()=>{
  const title=$("gTitle").value.trim();if(!title){status("Oyun adı gerekli.","bad");return;}
- let coverUrl=safeUrl($("gCover").value);
- if(pendingCoverFile){
-  if(!token){status("Kapak yüklemek için önce GitHub'a bağlan.","bad");return;}
-  try{status("Kapak GitHub'a yükleniyor...");coverUrl=await uploadCoverToGitHub(pendingCoverFile);$("gCover").value=coverUrl;}catch(e){status(e.message,"bad");return;}
- }
  const parts=collectParts();
- const g={id:editingId||("game-"+Date.now()),title,category:$("gCategory").value,region:$("gRegion").value.trim(),tag:$("gTag").value.trim()||$("gCategory").value.toUpperCase(),featured:$("gFeatured").checked,cover:coverUrl,download:safeUrl($("gDownload").value),parts,description:$("gDescription").value.trim()};
- if(editingId){const i=games.findIndex(x=>x.id===editingId);if(i>=0)games[i]=g;editingId=null;}else games.push(g);
- ["gTitle","gRegion","gTag","gCover","gDownload","gDescription"].forEach(id=>$(id).value="");
- $("gFeatured").checked=false;$("gCoverFile").value="";pendingCoverFile=null;$("coverPreview").style.display="none";resetParts();
- updateList();render();status("Değişiklik hazır. Kalıcı olması için GitHub'a kaydet.","good");
+ const g={id:editingId||("game-"+Date.now()),title,category:$("gCategory").value,region:$("gRegion").value.trim(),tag:$("gTag").value.trim()||$("gCategory").value.toUpperCase(),featured:$("gFeatured").checked,cover:safeUrl($("gCover").value),download:safeUrl($("gDownload").value),parts,description:$("gDescription").value.trim()};
+ if(editingId){const i=games.findIndex(x=>x.id===editingId);if(i>=0)games[i]=g;editingId=null;status("Oyun güncellendi. Listede görünüyor.","good");}else{games.push(g);status("Oyun eklendi. Listede görünüyor.","good");}
+ updateList();render();setDirty(true);
 };
-$("loadSelected").onclick=()=>{const g=games.find(x=>x.id===$("gameList").value);if(!g)return;editingId=g.id;$("gTitle").value=g.title||"";$("gCategory").value=g.category||"Aksiyon";$("gRegion").value=g.region||"";$("gTag").value=g.tag||"";$("gCover").value=g.cover||"";$("gDownload").value=g.download||"";$("gDescription").value=g.description||"";$("gFeatured").checked=!!g.featured;pendingCoverFile=null;$("gCoverFile").value="";if(g.cover){$("coverPreview").style.display="block";$("coverPreview").style.backgroundImage=`url('${esc(g.cover)}')`;}else{$("coverPreview").style.display="none";}resetParts(normalizeParts(g));status("Oyun düzenleme alanına yüklendi. Düzenleyip 'Oyunu ekle'ye bas.","good");};
-$("deleteSelected").onclick=()=>{const id=$("gameList").value;if(!id)return;if(!confirm("Seçili oyun listeden silinsin mi?"))return;games=games.filter(g=>g.id!==id);updateList();render();status("Oyun silindi. Kalıcı olması için GitHub'a kaydet.","good");};
-$("saveGames").onclick=async()=>{if(!token||!fileSha){status("Önce GitHub'a bağlan.","bad");return;}try{status("GitHub'a kaydediliyor...");const content=btoa(unescape(encodeURIComponent(JSON.stringify(games,null,2))));const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}`,{method:"PUT",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({message:"Update MyPS4Store game catalog",content,sha:fileSha,branch:BRANCH})});const d=await r.json();if(!r.ok)throw Error(d.message||"Kaydetme başarısız.");fileSha=d.content.sha;updateList();status("Kaydedildi! Site kataloğu birkaç dakika içinde güncellenecek.","good");}catch(e){status(e.message,"bad");}};
-$("logout").onclick=()=>{token="";fileSha="";$("token").value="";$("authArea").style.display="block";$("editorArea").style.display="none";pendingCoverFile=null;$("coverPreview").style.display="none";status("Oturum kapatıldı.");};
+$("loadSelected").onclick=()=>{const g=games.find(x=>x.id===$("gameList").value);if(!g)return;editingId=g.id;$("gTitle").value=g.title||"";$("gCategory").value=g.category||"Aksiyon";$("gRegion").value=g.region||"";$("gTag").value=g.tag||"";$("gCover").value=g.cover||"";$("gDownload").value=g.download||"";$("gDescription").value=g.description||"";$("gFeatured").checked=!!g.featured;pendingCoverFile=null;$("gCoverFile").value="";if(g.cover){$("coverPreview").style.display="block";$("coverPreview").style.backgroundImage=`url('${esc(g.cover)}')`;}else{$("coverPreview").style.display="none";}resetParts(normalizeParts(g));status("Oyun düzenleme alanına yüklendi. Düzenleyip 'Oyunu ekle / güncelle'ye bas.","good");};
+$("deleteSelected").onclick=()=>{const id=$("gameList").value;if(!id)return;if(!confirm("Seçili oyun listeden silinsin mi?"))return;games=games.filter(g=>g.id!==id);updateList();render();setDirty(true);status("Oyun silindi. Kalıcı olması için GitHub'a kaydet.","good");};
+$("resetForm").onclick=()=>{editingId=null;["gTitle","gRegion","gTag","gCover","gDownload","gDescription"].forEach(id=>$(id).value="");$("gFeatured").checked=false;$("gCoverFile").value="";pendingCoverFile=null;$("coverPreview").style.display="none";resetParts();status("Form temizlendi.");};
+$("saveGames").onclick=async()=>{if(!token||!fileSha){status("Önce GitHub'a bağlan.","bad");return;}try{status("GitHub'a kaydediliyor...");const content=btoa(unescape(encodeURIComponent(JSON.stringify(games,null,2))));const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}`,{method:"PUT",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({message:"Update MyPS4Store game catalog",content,sha:fileSha,branch:BRANCH})});const d=await r.json();if(!r.ok)throw Error(d.message||"Kaydetme başarısız.");fileSha=d.content.sha;updateList();setDirty(false);status("Kaydedildi! Site kataloğu birkaç dakika içinde güncellenecek.","good");}catch(e){status(e.message,"bad");}};
+$("logout").onclick=()=>{token="";fileSha="";$("token").value="";$("authArea").style.display="block";$("editorArea").style.display="none";pendingCoverFile=null;$("coverPreview").style.display="none";setDirty(false);status("Oturum kapatıldı.");};
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
 resetParts();
 loadGames();
 </script>
