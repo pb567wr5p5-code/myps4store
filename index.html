@@ -3,75 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b14">
-<title>MyPS4Store — PS4 Library</title>
+<meta name="theme-color" content="#070b14">
+<title>MyPS4Store — Discover Games</title>
 <style>
-:root{--bg:#080b14;--panel:#101725;--panel2:#151f30;--blue:#168cff;--cyan:#35d5ff;--text:#f4f7fb;--muted:#9aa9bd;--line:#243249}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#12345a 0,transparent 48%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 22px}
-header{border-bottom:1px solid #1d2a3d;background:#080d18dd;backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}
-.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{font-size:21px;font-weight:900;letter-spacing:-.8px}.brand span{color:var(--cyan)}
-.nav small{color:var(--muted);font-weight:700;letter-spacing:1.4px}
-.hero{padding:54px 0 30px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:2.2px}
-h1{font-size:clamp(34px,7vw,58px);line-height:1.02;letter-spacing:-2px;margin:12px 0}
-.hero p{color:var(--muted);max-width:610px;line-height:1.65;margin:0}
-.tools{display:flex;gap:10px;margin:26px 0 22px;flex-wrap:wrap}
-input,select{background:#111b2a;border:1px solid var(--line);color:var(--text);border-radius:11px;padding:13px 14px;font:inherit;outline:none}
-input{flex:1;min-width:190px}input:focus,select:focus{border-color:var(--blue)}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 15px}
-.sectionhead h2{font-size:18px;margin:0}.count{font-size:12px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.card{overflow:hidden;border:1px solid var(--line);border-radius:15px;background:linear-gradient(160deg,#172337,#0e1521);transition:.2s}
-.card:hover{transform:translateY(-3px);border-color:#287bc0}
-.cover{height:155px;display:flex;align-items:end;padding:13px;background:linear-gradient(135deg,#17416b,#101827 65%,#07101c);position:relative;overflow:hidden}
-.cover:before{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff20;border-radius:50%;right:-45px;top:-75px;box-shadow:0 0 0 22px #ffffff08,0 0 0 45px #ffffff05}
-.cover b{position:relative;font-size:13px;letter-spacing:1.5px;text-shadow:0 2px 8px #000}
-.cardbody{padding:13px}.card h3{font-size:15px;margin:0 0 6px}.meta{font-size:11px;color:var(--muted);margin-bottom:13px}
-.btn{display:block;text-align:center;padding:10px;border-radius:9px;background:linear-gradient(100deg,#0877e8,#13a9ed);font-weight:800;font-size:12px}
-.btn.disabled{background:#273346;color:#a7b4c5}
-.note{margin:25px 0;padding:15px;border:1px solid #29405b;border-radius:12px;background:#0d1725;color:#aebed0;font-size:12px;line-height:1.6}
-footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;color:#718198;font-size:11px}
-.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}
-@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.wrap{padding:0 15px}.nav{height:60px}.nav small{font-size:9px}.hero{padding-top:38px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.cover{height:125px}.cardbody{padding:11px}.card h3{font-size:13px}}
+:root{--bg:#070b14;--panel:#101827;--text:#f5f8ff;--muted:#a2aec1;--blue:#168cff;--cyan:#43d7ff;--line:#233149}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{max-width:1320px;margin:auto;padding:0 28px}
+header{height:68px;position:sticky;top:0;z-index:10;background:#080d18ed;border-bottom:1px solid #1c2a40;backdrop-filter:blur(14px)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:22px;font-weight:900;letter-spacing:-.8px}.brand span{color:var(--cyan)}
+.navright{font-size:11px;color:var(--muted);letter-spacing:1.5px;font-weight:bold}
+.hero{padding:42px 0 28px}
+.kicker{color:var(--cyan);font-size:11px;letter-spacing:2.5px;font-weight:900}
+h1{font-size:clamp(34px,6vw,64px);line-height:.98;letter-spacing:-2.6px;margin:13px 0 12px}
+.hero p{color:var(--muted);max-width:610px;line-height:1.6;margin:0}
+.searchrow{display:flex;gap:10px;margin-top:23px;max-width:670px}
+input,select{background:#111b2b;border:1px solid #2a3a54;color:white;border-radius:10px;padding:13px 14px;font-size:14px;min-width:0}
+input{flex:1}input:focus,select:focus{outline:1px solid var(--blue)}
+.feature{margin:14px 0 34px;min-height:230px;border:1px solid #27415f;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(100deg,#123b64 0%,#10243d 48%,#101827 100%);display:flex;align-items:end;padding:27px}
+.feature:before,.feature:after{content:"";position:absolute;border:1px solid #ffffff19;border-radius:50%;width:280px;height:280px;right:8%;top:-110px;box-shadow:0 0 0 30px #ffffff08,0 0 0 65px #ffffff05}
+.feature:after{width:150px;height:150px;right:22%;top:20px}
+.featurecontent{position:relative;z-index:1;max-width:560px}
+.featurelabel{font-size:10px;letter-spacing:2px;color:#8edfff;font-weight:900}
+.feature h2{font-size:clamp(25px,4vw,40px);margin:9px 0}
+.feature p{color:#c0d0e1;font-size:13px;line-height:1.5;max-width:470px;margin:0 0 17px}
+.pill{display:inline-block;background:#1389ef;color:white;border-radius:7px;padding:10px 15px;font-size:11px;font-weight:900}
+.rail{margin:30px 0 34px}
+.railhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.railhead h2{font-size:18px;margin:0}.railhead span{font-size:11px;color:var(--muted)}
+.scroller{display:flex;gap:15px;overflow-x:auto;padding:2px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#315477 transparent}
+.game{flex:0 0 205px;scroll-snap-align:start;border:1px solid var(--line);background:linear-gradient(160deg,#17243a,#0e1522);border-radius:13px;overflow:hidden;transition:.2s}
+.game:hover{transform:translateY(-3px);border-color:#268dd7}
+.cover{height:128px;display:flex;align-items:end;padding:13px;position:relative;overflow:hidden;background:linear-gradient(135deg,#18548a,#142238 62%,#09111e)}
+.cover:before{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff28;border-radius:50%;right:-50px;top:-85px;box-shadow:0 0 0 22px #ffffff09,0 0 0 45px #ffffff06}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050a13aa,transparent 65%)}
+.cover b{position:relative;z-index:1;font-size:12px;letter-spacing:1.6px;text-shadow:0 2px 8px #000}
+.details{padding:12px}.details h3{font-size:14px;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{font-size:10px;color:var(--muted);margin-bottom:11px}
+.action{display:block;text-align:center;background:linear-gradient(100deg,#0879e9,#13a9ed);padding:9px;border-radius:8px;font-size:10px;font-weight:900}
+.action.off{background:#263449;color:#aeb9c8}
+.empty{padding:25px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);min-width:100%;text-align:center}
+.info{padding:14px 16px;border:1px solid #29415d;background:#0d1725;border-radius:12px;color:#aebdd0;font-size:11px;line-height:1.6;margin:34px 0}
+footer{border-top:1px solid var(--line);padding:25px 0;color:#75849b;font-size:10px;letter-spacing:.3px}
+@media(max-width:600px){.wrap{padding:0 15px}header{height:58px}.brand{font-size:19px}.navright{font-size:9px}.hero{padding-top:32px}.feature{min-height:205px;padding:19px}.game{flex-basis:165px}.cover{height:112px}.searchrow{flex-wrap:wrap}.searchrow input{flex-basis:100%}.searchrow select{flex:1}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><div class="brand">MyPS4<span>Store</span></div><small>COMMUNITY LIBRARY</small></div></header>
+<header><div class="wrap nav"><div class="brand">MyPS4<span>Store</span></div><div class="navright">GAME LIBRARY · PS4</div></div></header>
 <main class="wrap">
 <section class="hero">
-<div class="eyebrow">YOUR PS4 LIBRARY, REIMAGINED</div>
-<h1>Discover your<br><span style="color:#39baff">next game.</span></h1>
-<p>Oyun arşivine göz at. Ara, kategorilere göre filtrele ve oyun detaylarını incele.</p>
-<div class="tools">
-<input id="search" type="search" placeholder="Oyun ara..." aria-label="Oyun ara">
-<select id="category" aria-label="Kategori"><option value="all">Tüm kategoriler</option><option>Aksiyon</option><option>Macera</option><option>Spor</option><option>Yarış</option><option>Bağımsız</option></select>
-</div>
+<div class="kicker">WELCOME TO YOUR GAME HUB</div>
+<h1>Play something<br><span style="color:#43caff">legendary.</span></h1>
+<p>Oyun kütüphaneni keşfet. Koleksiyona göz at, oyun ara ve detayları görüntüle.</p>
+<div class="searchrow"><input id="search" type="search" placeholder="Oyun veya kategori ara..." aria-label="Oyun ara"><select id="category" aria-label="Kategori"><option value="all">Tüm kategoriler</option><option>Aksiyon</option><option>Macera</option><option>Spor</option><option>Yarış</option><option>Bağımsız</option></select></div>
 </section>
-<div class="sectionhead"><h2>Oyun kütüphanesi</h2><span class="count" id="count"></span></div>
-<section class="grid" id="games"></section>
-<div class="note"><strong>Bilgi:</strong> Bu başlangıç sürümünde örnek oyun kartları bulunur. Gerçek indirme bağlantılarını yalnızca dağıtımına izin verilen veya kendi kullanım hakkına sahip olduğun dosyalar için ekle. Site, dosyaları kendisi barındırmaz; bağlantı hedefini açar.</div>
+<section class="feature">
+<div class="featurecontent"><div class="featurelabel">MYPS4STORE COLLECTION</div><h2>Oyun dünyana hoş geldin.</h2><p>Favori oyunlarını tek bir yerde keşfet. Kütüphaneye yeni oyunlar eklendikçe bu sayfadan görüntüleyebilirsin.</p><a class="pill" href="#library">KÜTÜPHANEYE GİT</a></div>
+</section>
+<div id="library"></div>
+<section class="rail"><div class="railhead"><h2>Öne çıkanlar</h2><span id="featuredCount"></span></div><div class="scroller" id="featured"></div></section>
+<section class="rail"><div class="railhead"><h2>Tüm oyunlar</h2><span id="allCount"></span></div><div class="scroller" id="allGames"></div></section>
+<div class="info"><strong>Yönetici notu:</strong> Oyun eklemek için bu dosyanın içindeki <code>games</code> listesini düzenle. Yalnızca dağıtımına izin verilen veya kendi kullanım hakkına sahip olduğun dosyaların indirme bağlantılarını kullan. Bu site PKG dosyalarını barındırmaz; bağlantıları görüntüler.</div>
 </main>
 <footer><div class="wrap">MyPS4Store · Unofficial community project · Not affiliated with Sony Interactive Entertainment.</div></footer>
 <script>
-/* Oyun eklemek için aşağıdaki listeye yeni bir kayıt ekle.
-   download alanına izinli indirme bağlantını yaz. Boşsa buton pasif görünür. */
-const games = [
- {title:"Örnek Aksiyon Oyunu",category:"Aksiyon",region:"Örnek kayıt",tag:"ACTION",download:""},
- {title:"Örnek Macera Oyunu",category:"Macera",region:"Örnek kayıt",tag:"ADVENTURE",download:""},
- {title:"Örnek Yarış Oyunu",category:"Yarış",region:"Örnek kayıt",tag:"RACING",download:""},
- {title:"Örnek Spor Oyunu",category:"Spor",region:"Örnek kayıt",tag:"SPORT",download:""}
+/* Yeni oyun ekleme örneği:
+{title:"Oyun adı",category:"Aksiyon",region:"Bölge / sürüm",tag:"ACTION",featured:true,download:"https://izinli-link.example"}
+*/
+const games=[
+ {title:"Örnek Aksiyon Oyunu",category:"Aksiyon",region:"Örnek kayıt",tag:"ACTION",featured:true,download:""},
+ {title:"Örnek Macera Oyunu",category:"Macera",region:"Örnek kayıt",tag:"ADVENTURE",featured:true,download:""},
+ {title:"Örnek Yarış Oyunu",category:"Yarış",region:"Örnek kayıt",tag:"RACING",featured:false,download:""},
+ {title:"Örnek Spor Oyunu",category:"Spor",region:"Örnek kayıt",tag:"SPORT",featured:false,download:""},
+ {title:"Örnek Bağımsız Oyun",category:"Bağımsız",region:"Örnek kayıt",tag:"INDIE",featured:false,download:""}
 ];
-const grid=document.getElementById("games"), search=document.getElementById("search"), category=document.getElementById("category");
+const search=document.getElementById("search"),category=document.getElementById("category");
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function card(g){let href="";try{let u=new URL(g.download);if(["https:","http:"].includes(u.protocol))href=u.href}catch(e){}return `<article class="game"><div class="cover"><b>${esc(g.tag)}</b></div><div class="details"><h3>${esc(g.title)}</h3><div class="meta">${esc(g.category)} · ${esc(g.region)}</div>${href?`<a class="action" href="${href}" target="_blank" rel="noopener">İNDİRME SAYFASINI AÇ</a>`:`<span class="action off">BAĞLANTI EKLENMEDİ</span>`}</div></article>`}
 function render(){
- const q=search.value.trim().toLocaleLowerCase("tr"), c=category.value;
- const filtered=games.filter(g=>(g.title.toLocaleLowerCase("tr").includes(q)||g.category.toLocaleLowerCase("tr").includes(q))&&(c==="all"||g.category===c));
- document.getElementById("count").textContent=filtered.length+" oyun";
- grid.innerHTML=filtered.length?filtered.map(g=>`<article class="card"><div class="cover"><b>${escapeHTML(g.tag)}</b></div><div class="cardbody"><h3>${escapeHTML(g.title)}</h3><div class="meta">${escapeHTML(g.category)} · ${escapeHTML(g.region)}</div>${g.download?`<a class="btn" href="${safeURL(g.download)}" target="_blank" rel="noopener">İNDİRME SAYFASINI AÇ</a>`:`<span class="btn disabled">BAĞLANTI EKLENMEDİ</span>`}</div></article>`).join(""):'<div class="empty">Aramana uygun oyun bulunamadı.</div>';
+ const q=search.value.trim().toLocaleLowerCase("tr"),c=category.value;
+ const list=games.filter(g=>(g.title+" "+g.category).toLocaleLowerCase("tr").includes(q)&&(c==="all"||g.category===c));
+ const featured=list.filter(g=>g.featured);
+ document.getElementById("featuredCount").textContent=featured.length+" oyun";
+ document.getElementById("allCount").textContent=list.length+" oyun";
+ document.getElementById("featured").innerHTML=featured.length?featured.map(card).join(""):'<div class="empty">Bu filtrede öne çıkan oyun yok.</div>';
+ document.getElementById("allGames").innerHTML=list.length?list.map(card).join(""):'<div class="empty">Aramana uygun oyun bulunamadı.</div>';
 }
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function safeURL(s){try{const u=new URL(s);return ["https:","http:"].includes(u.protocol)?u.href:"#"}catch{return "#"}}
 search.addEventListener("input",render);category.addEventListener("change",render);render();
 </script>
 </body></html>
