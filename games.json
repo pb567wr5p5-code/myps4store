@@ -31,5 +31,46 @@
     "cover": "",
     "download": "",
     "description": "Bu bir örnek oyun kaydıdır. Kendi izinli bağlantılarınla değiştir."
+  },
+  {
+    "id": "game-1798688683941",
+    "title": "Ufc4",
+    "category": "Spor",
+    "region": "1.08",
+    "tag": "DÖVÜŞ",
+    "featured": true,
+    "cover": "",
+    "download": "",
+    "parts": [
+      {
+        "label": "Part 1",
+        "url": "https://mega.nz/file/ulwQULpB#lEVy-NGpNnP50HaEOK8BKX_4Gf4s3cSOzboN1Ggx0bk"
+      },
+      {
+        "label": "Part",
+        "url": "https://mega.nz/file/8iRBTAJC#yGB3pqz_XVlrlPFBwqx88V8Z714gZBOAwiEko_arovg"
+      },
+      {
+        "label": "Part",
+        "url": "https://mega.nz/file/87RgiBAJ#sle1hJPa-AMZsiQ8ydIDjVv1oN0gGxo0q7lhHCbz-js"
+      },
+      {
+        "label": "Part",
+        "url": "https://mega.nz/file/Zvp2Sb6J#l1mCIbqyUT4pHrf9hXW0LE2QKX5DJpfRUkSOWMfQ3Zg"
+      },
+      {
+        "label": "Part",
+        "url": "https://mega.nz/file/t7gQxRgK#X5hKqBt9SqqSG4pSkw62SorI1lc4iBvaWYQYYGTeDtA"
+      },
+      {
+        "label": "Update",
+        "url": "https://mega.nz/file/ZIk2gRBQ#db6q8RgAz8LFbEMEVYDd9PdmpS5k3xRAT0K_4H4pypI"
+      },
+      {
+        "label": "Update 2",
+        "url": "https://mega.nz/file/0iRQ2bBK#AA9EQY0ojIhYdlgctwtYxMk-S4QaqvG1lO-DPz30SHo"
+      }
+    ],
+    "description": ""
   }
 ]
