@@ -1,0 +1,35 @@
+[
+  {
+    "id": "demo-action",
+    "title": "Örnek Aksiyon Oyunu",
+    "category": "Aksiyon",
+    "region": "Örnek kayıt",
+    "tag": "ACTION",
+    "featured": true,
+    "cover": "",
+    "download": "",
+    "description": "Bu bir örnek oyun kaydıdır. Kendi izinli bağlantılarınla değiştir."
+  },
+  {
+    "id": "demo-adventure",
+    "title": "Örnek Macera Oyunu",
+    "category": "Macera",
+    "region": "Örnek kayıt",
+    "tag": "ADVENTURE",
+    "featured": true,
+    "cover": "",
+    "download": "",
+    "description": "Bu bir örnek oyun kaydıdır. Kendi izinli bağlantılarınla değiştir."
+  },
+  {
+    "id": "demo-racing",
+    "title": "Örnek Yarış Oyunu",
+    "category": "Yarış",
+    "region": "Örnek kayıt",
+    "tag": "RACING",
+    "featured": false,
+    "cover": "",
+    "download": "",
+    "description": "Bu bir örnek oyun kaydıdır. Kendi izinli bağlantılarınla değiştir."
+  }
+]
